@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lala Lanches</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background:#fff8f0; }
+header { background:#c62828; color:white; text-align:center; padding:20px; }
+.container { max-width:600px; margin:auto; padding:15px; }
+.item, .cart, .checkout { background:white; padding:15px; margin-bottom:15px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+h2 { margin:5px 0; }
+.price { color:#c62828; font-weight:bold; }
+button { background:#2e7d32; color:white; border:none; padding:10px; border-radius:5px; width:100%; margin-top:8px; font-size:15px; cursor:pointer; }
+button:hover { background:#1b5e20; }
+.cart-item { display:flex; justify-content:space-between; margin:5px 0; }
+input, select { width:100%; padding:8px; margin-top:5px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
+footer { text-align:center; padding:15px; color:#777; font-size:14px; }
+.total { font-weight:bold; font-size:18px; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍔 Lala Lanches</h1>
+<p>Peça online e receba rapidinho!</p>
+</header>
+
+<div class="container">
+
+<!-- CARDÁPIO -->
+<div class="item">
+<h2>X-Bacon</h2>
+<p>Pão, hambúrguer, queijo, bacon crocante e molho especial.</p>
+<p class="price">R$ 18,00</p>
+<button onclick="addItem('X-Bacon',18)">Adicionar ao pedido</button>
+</div>
+
+<div class="item">
+<h2>X-Frango</h2>
+<p>Pão, frango grelhado, queijo, alface, tomate e molho da casa.</p>
+<p class="price">R$ 17,00</p>
+<button onclick="addItem('X-Frango',17)">Adicionar ao pedido</button>
+</div>
+
+<div class="item">
+<h2>Refrigerante Lata</h2>
+<p>Coca-Cola ou Guaraná</p>
+<p class="price">R$ 6,00</p>
+<button onclick="addItem('Refrigerante Lata',6)">Adicionar ao pedido</button>
+</div>
+
+<div class="item">
+<h2>Refrigerante 2L</h2>
+<p>Coca-Cola ou Guaraná</p>
+<p class="price">R$ 12,00</p>
+<button onclick="addItem('Refrigerante 2L',12)">Adicionar ao pedido</button>
+</div>
+
+<!-- CARRINHO -->
+<div class="cart">
+<h2>🛒 Seu Pedido</h2>
+<div id="cartItems"></div>
+<p class="total">Total: R$ <span id="total">0.00</span></p>
+</div>
+
+<!-- FINALIZAÇÃO -->
+<div class="checkout">
+<h2>Finalizar Pedido</h2>
+<input type="text" id="nome" placeholder="Seu nome" required>
+<input type="text" id="endereco" placeholder="Endereço para entrega ou 'Retirar na praça'">
+<select id="pagamento">
+<option value="Pix">Pix</option>
+<option value="Dinheiro">Dinheiro</option>
+<option value="Cartão na entrega">Cartão na entrega</option>
+</select>
+<button onclick="enviarPedido()">Enviar Pedido pelo WhatsApp</button>
+</div>
+
+</div>
+
+<footer>Lala Lanches • O sabor da praça 🍟</footer>
+
+<script>
+let cart = [];
+
+function addItem(nome, preco) {
+    cart.push({nome, preco});
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+    let cartDiv = document.getElementById("cartItems");
+    let total = 0;
+    cartDiv.innerHTML = "";
+    cart.forEach((item, index) => {
+        total += item.preco;
+        cartDiv.innerHTML += `<div class="cart-item">${item.nome} - R$ ${item.preco.toFixed(2)}</div>`;
+    });
+    document.getElementById("total").innerText = total.toFixed(2);
+}
+
+function enviarPedido() {
+    if(cart.length === 0) {
+        alert("Adicione itens ao pedido!");
+        return;
+    }
+
+    let nome = document.getElementById("nome").value;
+    let endereco = document.getElementById("endereco").value;
+    let pagamento = document.getElementById("pagamento").value;
+
+    let mensagem = "🍔 *Pedido Lala Lanches* %0A";
+    mensagem += "👤 Nome: " + nome + "%0A";
+    mensagem += "📍 Endereço: " + endereco + "%0A";
+    mensagem += "💳 Pagamento: " + pagamento + "%0A%0A";
+    mensagem += "🛒 Itens:%0A";
+
+    let total = 0;
+    cart.forEach(item => {
+        mensagem += "- " + item.nome + " R$ " + item.preco.toFixed(2) + "%0A";
+        total += item.preco;
+    });
+
+    mensagem += "%0A💰 Total: R$ " + total.toFixed(2);
+
+    let numero = "5599999999999"; // TROCAR PELO SEU NÚMERO
+    let url = "https://wa.me/" + numero + "?text=" + mensagem;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
+let numero = "5514996694828";
